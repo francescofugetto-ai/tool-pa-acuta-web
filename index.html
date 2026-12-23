@@ -259,9 +259,11 @@ html.js.motore-ko #nomotore{display:block}
 <header class="hero">
   <div class="kicker">Strumento · Fase acuta · Ipertensione</div>
   <h1 class="headline">Pressione nella fase acuta — bersaglio, finestra e farmaci</h1>
-  <p class="lede"><strong>Come si usa.</strong> Il passo 1 sceglie il <strong>quadro</strong> e porta la pressione e il tempo: ne escono il <strong>bersaglio</strong> e la <strong>finestra</strong> della linea guida, con i conti fatti. Il passo 2 mostra i <strong>farmaci</strong>: prima quelli che la linea guida nomina per il quadro, poi il repertorio della Tab. S13, con le dosi sul peso e le <strong>controindicazioni che comandano</strong> — un farmaco controindicato va in fondo e non si propone. <strong>Azzera</strong>, in alto, ricomincia.</p>
+  <p class="lede"><strong>Come si usa.</strong> Il passo 1 sceglie il <strong>quadro</strong> e porta la pressione e il tempo: ne escono il <strong>bersaglio</strong> e la <strong>finestra</strong> della linea guida, con i conti fatti. Il passo 2 mostra i <strong>farmaci</strong>: prima quelli che la linea guida nomina per il quadro, poi il repertorio della Tab. S13, con la dose della <strong>scheda tecnica</strong> e quella della tabella una accanto all'altra, il conto sul peso e le <strong>controindicazioni che comandano</strong>: un farmaco controindicato va in fondo e non si propone. Quelli <strong>non in commercio in Italia</strong> stanno in un gruppo a parte. <strong>Azzera</strong>, in alto, ricomincia.</p>
   <div class="meta-row">
     <span class="meta-chip"><strong>Fonte</strong> 2024 ESC Guidelines for the management of elevated blood pressure and hypertension, con il supplementare</span>
+    <span class="meta-chip"><strong>Dissezione aortica</strong> 2024 ESC Guidelines for the management of peripheral arterial and aortic diseases, Rec. Table 45, p. 3623</span>
+    <span class="meta-chip"><strong>Dosi, controindicazioni, rene</strong> schede tecniche, citate per principio attivo; disponibilità in Italia dalla banca dati AIFA, 23/12/2026</span>
     <span class="meta-chip"><strong>Calcolo</strong> § 10 pp. 3983–3985 · Rec. Table 32 e 33 pp. 3984–3985 · Rec. Table 22 p. 3971 · Suppl. Tab. S13 p. 25</span>
   </div>
 </header>
@@ -279,6 +281,7 @@ html.js.motore-ko #nomotore{display:block}
   <div class="opz">
     <label><input type="radio" name="quadro" value="emergenza"><span>Emergenza ipertensiva<small>con danno d'organo acuto</small></span></label>
     <label><input type="radio" name="quadro" value="urgenza"><span>Urgenza ipertensiva<small>senza danno d'organo acuto</small></span></label>
+    <label><input type="radio" name="quadro" value="aas"><span>Dissezione o altra sindrome aortica acuta<small>anche solo sospetta</small></span></label>
     <label><input type="radio" name="quadro" value="ictus"><span>Ictus ischemico acuto<small>con o senza riperfusione</small></span></label>
     <label><input type="radio" name="quadro" value="ich"><span>Emorragia intracerebrale</span></label>
     <label><input type="radio" name="quadro" value="pe"><span>Pre-eclampsia o eclampsia con crisi ipertensiva</span></label>
@@ -307,6 +310,9 @@ html.js.motore-ko #nomotore{display:block}
       <label><input type="radio" name="rip" value="nessuna"><span>nessuna</span></label>
     </span>
   </div>
+  <div id="rowAlfa">
+    <label class="chk"><input type="checkbox" id="alfa"><span>Blocco alfa già adeguato<small>il paziente prende già un alfa-bloccante, e il blocco è adeguato</small></span></label>
+  </div>
   <div id="rowGrav">
     <div class="row">
       <span class="fl">Minuti dall'inizio <small>del trattamento</small></span>
@@ -322,22 +328,35 @@ html.js.motore-ko #nomotore{display:block}
 </div>
 <div class="card" id="outBers"></div>
 
-<div class="stage"><span class="stage-n">2</span><span class="stage-t">I farmaci</span><span class="stage-w">Suppl. Tab. S13, p. 25</span></div>
+<div class="stage"><span class="stage-n">2</span><span class="stage-t">I farmaci</span><span class="stage-w">schede tecniche e Suppl. Tab. S13, p. 25</span></div>
 <div class="card">
   <div class="row">
     <span class="fl">Peso <small>kg, peso reale</small></span>
     <input type="text" autocomplete="off" id="peso" min="30" max="250" step="1" inputmode="decimal" placeholder="es. 75">
   </div>
+  <div class="row">
+    <span class="fl">Clearance della creatinina <small>mL/min</small></span>
+    <span class="seg">
+      <label><input type="radio" name="clcr" value="ge60"><span>≥60</span></label>
+      <label><input type="radio" name="clcr" value="c30"><span>30–59</span></label>
+      <label><input type="radio" name="clcr" value="lt30"><span>&lt;30</span></label>
+      <label><input type="radio" name="clcr" value="dial"><span>dialisi</span></label>
+    </span>
+  </div>
   <h3 style="margin-top:6px">Controindicazioni presenti</h3>
   <div class="due">
     <label class="chk"><input type="checkbox" id="asma"><span>Asma</span></label>
+    <label class="chk"><input type="checkbox" id="bpco"><span>BPCO<small>anche solo in passato</small></span></label>
     <label class="chk"><input type="checkbox" id="bav"><span>BAV di II o III grado</span></label>
     <label class="chk"><input type="checkbox" id="scompenso"><span>Scompenso sistolico</span></label>
     <label class="chk"><input type="checkbox" id="bradi"><span>Bradicardia</span></label>
     <label class="chk"><input type="checkbox" id="epatica"><span>Insufficienza epatica</span></label>
-    <label class="chk"><input type="checkbox" id="renale"><span>Insufficienza renale</span></label>
     <label class="chk"><input type="checkbox" id="glaucoma"><span>Glaucoma</span></label>
     <label class="chk"><input type="checkbox" id="angioedema"><span>Pregresso angioedema</span></label>
+    <label class="chk"><input type="checkbox" id="ostr"><span>Stenosi aortica o mitralica<small>o cardiomiopatia ipertrofica ostruttiva</small></span></label>
+    <label class="chk"><input type="checkbox" id="coart"><span>Coartazione aortica</span></label>
+    <label class="chk"><input type="checkbox" id="pde5"><span>Inibitore della PDE5 o riociguat<small>in corso</small></span></label>
+    <label class="chk"><input type="checkbox" id="aop"><span>Arteriopatia periferica severa</span></label>
   </div>
 </div>
 <div class="card" id="outNominati"></div>
@@ -348,8 +367,8 @@ html.js.motore-ko #nomotore{display:block}
 <div class="card"><h3>Limiti</h3><ul class="limiti" id="limiti"></ul></div>
 
 <div class="foot">
-  <strong>Fonte.</strong> McEvoy JW, McCarthy CP, Bruno RM, et al. 2024 ESC Guidelines for the management of elevated blood pressure and hypertension. <em>Eur Heart J</em> 2024;45:3912–4018 — emergenza e urgenza (§ 10.1, pp. 3983–3984), emorragia intracerebrale e ictus ischemico (§§ 10.2–10.3 e Rec. Table 32, pp. 3984–3985), pre-eclampsia e ipertensione severa in gravidanza (§ 10.4 e Rec. Table 33, p. 3985; Rec. Table 22, p. 3971; Table 3, p. 3926), feocromocitoma (§ 9.14.4, p. 3983); supplementare, Table S12 (p. 24) e Table S13 (p. 25), quest'ultima adattata dalle linee guida ESC/ESH 2018. Ogni numero mostrato porta la pagina.<br><br>
-  Strumento personale di studio e consultazione: <strong>non sostituisce il giudizio clinico né la scheda tecnica</strong>. Le dosi che la fonte non scrive restano «DA VERIFICARE» e lo strumento non le inventa. Non salva i dati e non li invia in rete.
+  <strong>Fonte.</strong> McEvoy JW, McCarthy CP, Bruno RM, et al. 2024 ESC Guidelines for the management of elevated blood pressure and hypertension. <em>Eur Heart J</em> 2024;45:3912–4018 — emergenza e urgenza (§ 10.1, pp. 3983–3984), emorragia intracerebrale e ictus ischemico (§§ 10.2–10.3 e Rec. Table 32, pp. 3984–3985), pre-eclampsia e ipertensione severa in gravidanza (§ 10.4 e Rec. Table 33, p. 3985; Rec. Table 22, p. 3971; Table 3, p. 3926), feocromocitoma (§ 9.14.4, p. 3983); supplementare, Table S12 (p. 24) e Table S13 (p. 25), quest'ultima adattata dalle linee guida ESC/ESH 2018. <strong>Dissezione aortica</strong>: Mazzolai L, Teixido-Tura G, Lanzi S, et al. 2024 ESC Guidelines for the management of peripheral arterial and aortic diseases. <em>Eur Heart J</em> 2024;45:3538–3700 — pp. 3622–3623 e Rec. Table 45. <strong>Schede tecniche</strong> (sezioni 4.1–4.6, 5.1 e 5.2), riscaricate e rilette il 23/12/2026: esmololo, metoprololo ev e compresse, labetalolo, fenoldopam, clevidipina, nitroglicerina ev (due schede), urapidil, clonidina ev dall'AIFA; dove in Italia il farmaco non c'è, nicardipina ev (ANSM, Francia), nitroprussiato (AEMPS, Spagna), enalaprilat (ANMDMR, Romania), fentolamina (CBG-MEB, Paesi Bassi). Ogni numero mostrato porta la sua fonte.<br><br>
+  Strumento personale di studio e consultazione: <strong>non sostituisce il giudizio clinico né la scheda tecnica</strong>. Le dosi che nessuna delle due fonti scrive restano «DA VERIFICARE» e lo strumento non le inventa. Non salva i dati e non li invia in rete.
 </div>
 
 </div>
@@ -399,52 +418,176 @@ html.js.motore-ko #nomotore{display:block}
        RAS-bloccanti in gravidanza: III B (Rec. Table 22, p. 3971).
      Feocromocitoma (p. 3983): alfa-1-bloccante ev (fentolamina, doxazosina,
        terazosina) o labetalolo; labetalolo ev «1-2 mg/kg twice weekly» in bolo.
+
+     DISSEZIONE AORTICA — 2024 ESC Guidelines for the management of peripheral
+     arterial and aortic diseases, Rec. Table 45, p. 3623 (riletta il 23/12/2026):
+       PAS <120 mmHg e FC <=60/min subito, I B; con ischemia midollare o danno
+       cerebrale mantenere una PAM piu' alta (stessa riga, I B);
+       betabloccante ev (labetalolo, esmololo) di prima linea, I B; se serve si
+       puo' aggiungere un vasodilatatore ev (diidropiridinico o nitrato), I B;
+       linea arteriosa, ECG continuo, terapia intensiva, I B; dolore I C;
+       betabloccante controindicato: non diidropiridinico da considerare, IIa B.
+       p. 3622: prima il controllo della frequenza, per evitare la tachicardia
+       riflessa; con malperfusione si puo' tollerare una pressione piu' alta.
+
+     DECISIONI DEL MEDICO, 23/12/2026 (nel _verifica.md del capitolo 05):
+       - dose della scheda tecnica per prima, quella della Tab. S13 accanto;
+       - farmaci non in commercio in Italia in un gruppo a parte, fuori dalla barra;
+       - feocromocitoma: senza blocco alfa adeguato niente labetalolo, e compare
+         l'urapidil dicendo che la ESC non lo nomina;
+       - in gravidanza il quadro esclude da solo urapidil, clonidina ev, esmololo;
+       - letture nostre: «grave» senza numero = ClCr <30; «insufficienza renale»
+         senza numero = ClCr <60; «non studiato» o frasi doppie = decide il centro.
+     Disponibilita': banca dati AIFA, 23/12/2026.
   */
   var PS13 = "ESC 2024 suppl., Tab. S13, p. 25";
+  var AO = "ESC 2024 aorta, Rec. Table 45, p. 3623";
+  var NC = "non in commercio in Italia (AIFA, 23/12/2026)";
+  /* sch, sci, sca: dalla scheda tecnica (n: come si cita).
+     ds = dose; kgS = conto sul peso della scheda; sci = controindicazioni che
+     tolgono il farmaco; sca = cautele; ren = testo per fascia di clearance;
+     centro = sotto 60 la scheda non dice quanto: niente conto, decide il centro.
+     dose, kg, ci, cau, rel = Tab. S13. */
   var F = [
-    { id:"esmololo", nome:"Esmololo", on:"1–2 min", dur:"10–30 min",
-      dose:"0,5–1 mg/kg in bolo ev; 50–300 µg/kg/min in infusione ev",
-      kg:[ { t:"bolo", a:0.5, b:1, u:"mg" }, { t:"infusione", a:50, b:300, u:"µg/min" } ],
-      ci:["bav","scompenso","asma","bradi"], ciT:"BAV di II o III grado, scompenso sistolico, asma, bradicardia", ae:"bradicardia", bb:true },
-    { id:"metoprololo", nome:"Metoprololo", on:"1–2 min", dur:"5–8 h",
-      dose:"2,5–5 mg in bolo ev in 2 min, ripetibile ogni 5 min fino a un massimo di 15 mg",
-      ci:["bav","scompenso","asma","bradi"], ciT:"BAV di II o III grado, scompenso sistolico, asma, bradicardia", ae:"bradicardia", bb:true },
-    { id:"labetalolo", nome:"Labetalolo", on:"5–10 min", dur:"3–6 h",
+    { id:"labetalolo", nome:"Labetalolo", n:"labetalolo", on:"5–10 min", dur:"3–6 h",
+      ds:"<b>50 mg ev in 1 min</b>, ripetibili ogni 5 min, <b>massimo 200 mg in tutto</b>; oppure infusione di circa 160 mg/h (120–160) fino alla risposta", dsp:"4.2",
+      dg:"grave ipertensione in gravidanza: infusione da <b>20 mg/h</b>, raddoppiata ogni 30 min fino alla risposta o a <b>160 mg/h</b>",
       dose:"0,25–0,5 mg/kg in bolo ev; infusione 2–4 mg/min fino al bersaglio, poi 5–20 mg/h",
       kg:[ { t:"bolo", a:0.25, b:0.5, u:"mg" } ],
-      ci:["bav","scompenso","asma","bradi"], ciT:"BAV di II o III grado, scompenso sistolico, asma, bradicardia", ae:"broncocostrizione, bradicardia fetale", bb:true },
-    { id:"fenoldopam", nome:"Fenoldopam", on:"5–15 min", dur:"30–60 min",
+      diff:"2–4 mg/min sono 120–240 mg/h, oltre i 160 della scheda; il mantenimento a 5–20 mg/h nella scheda non c'è",
+      ci:["bav","scompenso","asma","bradi"], ciT:"BAV di II o III grado, scompenso sistolico, asma, bradicardia",
+      sci:[ ["bpco","BPCO, anche solo in passato","4.3"], ["feoNoAlfa","feocromocitoma senza un blocco alfa adeguato","4.3, 4.4"], ["ipo","sistolica sotto 90 mmHg (ipotensione grave)","4.3"] ],
+      sca:[ ["aop","arteriopatia periferica: può aggravare i sintomi","4.4"], ["epatica","insufficienza epatica: metabolismo più lento; con danno epatico o ittero si interrompe e non si riprende","4.4"], ["rene30","insufficienza renale: attenzione, senza una dose","4.4"] ],
+      ciS:"asma e malattie ostruttive delle vie aeree anche solo in passato, BAV di II o III grado, malattia del nodo del seno, scompenso non compensato, shock cardiogeno, ipotensione grave, angina di Prinzmetal, feocromocitoma non trattato", ciSp:"4.3",
+      alt:"Paziente supino o sul fianco sinistro, non in piedi prima di 3 ore (4.2). Verapamil o diltiazem ev: almeno 48 ore di distanza (4.5).",
+      ae:"broncocostrizione, bradicardia fetale", bb:true,
+      ren:{ base:"attenzione con GFR 15–29, senza una dose; sotto 15 la scheda non dice niente; la dialisi ne toglie meno dell'1%", p:"4.4, 4.9",
+            c30:"nessun limite scritto a questa clearance", lt30:"GFR 15–29: attenzione, senza una dose; sotto 15 la scheda non ne parla: <b>decide il centro</b>", dial:"la scheda non ne parla: <b>decide il centro</b>; la dialisi ne toglie meno dell'1%" } },
+    { id:"esmololo", nome:"Esmololo", n:"esmololo", on:"1–2 min", dur:"10–30 min",
+      ds:"attacco <b>500 µg/kg/min per 1 min</b> (0,5 mg/kg), poi <b>50 µg/kg/min</b>; se dopo 5 min non basta, nuovo attacco e mantenimento a 100, 150, 200; per la pressione fino a 250–300 µg/kg/min", dsp:"4.2",
+      kgS:[ { t:"attacco", a:0.5, b:0.5, u:"mg in 1 min" }, { t:"mantenimento", a:50, b:300, u:"µg/min" } ],
+      dose:"0,5–1 mg/kg in bolo ev; 50–300 µg/kg/min in infusione ev",
+      kg:[ { t:"bolo", a:0.5, b:1, u:"mg" }, { t:"infusione", a:50, b:300, u:"µg/min" } ],
+      diff:"il bolo della tabella arriva al doppio dell'attacco della scheda",
+      ci:["bav","scompenso","asma","bradi"], ciT:"BAV di II o III grado, scompenso sistolico, asma, bradicardia",
+      sci:[ ["grav","gravidanza, non è raccomandato","4.6"], ["feoNoAlfa","feocromocitoma non trattato","4.3"], ["ipo","sistolica sotto 90 mmHg (ipotensione grave)","4.3"] ],
+      sca:[ ["bpco","malattia broncospastica: in generale niente betabloccanti","4.4"], ["aop","arteriopatia periferica: grande cautela","4.4"], ["rene60","insufficienza renale: la scheda chiede attenzione ma non dà una dose, decide il centro","4.2, 4.4"] ],
+      ciS:"BAV di II o III grado, bradicardia sinusale importante, malattia del nodo del seno, shock cardiogeno, collasso cardiaco scompensato, ipotensione grave, feocromocitoma non trattato, ipertensione polmonare, attacco asmatico acuto, acidosi metabolica, verapamil o diltiazem ev in corso o recenti", ciSp:"4.3",
+      alt:"Indicazione della scheda: tachicardia, e ipertensione attorno a un intervento (4.1); nelle altre crisi l'uso è della linea guida. Oltre 24 ore solo con attenzione (4.2).",
+      ae:"bradicardia", bb:true, centro:true,
+      ren:{ base:"con ClCr sotto 60 (lettura nostra) la scheda chiede attenzione, senza una dose: <b>decide il centro</b>; nell'insufficienza terminale l'emivita del metabolita è circa 10 volte più lunga; in dialisi iperkaliemia anche grave", p:"4.2, 4.4",
+            c30:"la scheda chiede attenzione, senza una dose: <b>decide il centro</b>", lt30:"la scheda chiede attenzione, senza una dose: <b>decide il centro</b>; nell'insufficienza terminale l'emivita del metabolita è circa 10 volte più lunga", dial:"nessuna dose: <b>decide il centro</b>; emivita del metabolita circa 10 volte più lunga, iperkaliemia anche grave" } },
+    { id:"metoprololo", nome:"Metoprololo", n:"metoprololo ev", on:"1–2 min", dur:"5–8 h",
+      ds:"<b>fino a 5 mg ev</b> a 1–2 mg al minuto, ripetibili ogni 5 min; oltre <b>15 mg</b> difficilmente serve", dsp:"4.2",
+      dose:"2,5–5 mg in bolo ev in 2 min, ripetibile ogni 5 min fino a un massimo di 15 mg",
+      ci:["bav","scompenso","asma","bradi"], ciT:"BAV di II o III grado, scompenso sistolico, asma, bradicardia",
+      sci:[ ["aop","disturbi arteriosi periferici severi","4.3"], ["rene30","insufficienza renale grave (senza numero nella scheda: ClCr &lt;30 è la lettura nostra)","4.3"], ["feoNoAlfa","feocromocitoma non trattato","4.3"], ["ipo","sistolica sotto 90 mmHg (ipotensione)","4.3"] ],
+      sca:[ ["bpco","BPCO: controindicato se è grave","4.3"], ["grav","in gravidanza solo se strettamente necessario","4.6"] ],
+      ciS:"BAV di II o III grado, bradicardia rilevante, malattia del nodo del seno, scompenso instabile, shock cardiogeno, ipotensione, insufficienza renale grave, asma o BPCO gravi, disturbi arteriosi periferici severi, acidosi metabolica, feocromocitoma non trattato; mai con verapamil o diltiazem ev", ciSp:"4.3, 4.5",
+      alt:"Indicazioni della scheda per la via ev: aritmie e infarto, non l'ipertensione (4.1).",
+      ae:"bradicardia", bb:true,
+      ren:{ base:"nessun aggiustamento (4.2), ma «insufficienza renale grave» fra le controindicazioni (4.3), senza numero: <b>sotto 30 non si usa</b> (lettura nostra)", p:"4.2, 4.3",
+            c30:"nessun aggiustamento", lt30:"<b>non si usa</b>: «insufficienza renale grave» controindicata, senza numero (lettura nostra: ClCr &lt;30)", dial:"<b>non si usa</b>: «insufficienza renale grave» controindicata" } },
+    { id:"nitroglicerina", nome:"Nitroglicerina", n:"nitroglicerina ev", on:"1–5 min", dur:"3–5 min",
+      ds:"infusione <b>0,5–6 mg/h</b> secondo la risposta; raramente oltre 6 mg/h, cioè <b>100 µg/min</b>", dsp:"4.2",
+      dose:"5–200 µg/min in infusione ev, aumentando di 5 µg/min ogni 5 min",
+      diff:"200 µg/min sono il doppio di dove la scheda si ferma di solito",
+      ciT:"", aoS:1,
+      sci:[ ["ich","emorragia cerebrale e pressione intracranica alta","4.3"], ["ostr","stenosi aortica o mitralica, cardiomiopatia ipertrofica ostruttiva","4.3"], ["pde5","inibitore della PDE5 o riociguat","4.3"], ["glaucoma","glaucoma, se è ad angolo chiuso: escludilo prima","4.3"], ["ipo","sistolica sotto 90 mmHg","4.3"] ],
+      sca:[ ["grav","la scheda la controindica «generalmente» in gravidanza (4.3) e la ammette solo se strettamente necessaria","4.6"] ],
+      ciS:"sistolica sotto 90 mmHg, shock, ipovolemia grave, emorragia cerebrale, trauma cranico, pressione intracranica alta, stenosi aortica o mitralica, pericardite costrittiva, cardiomiopatia ipertrofica ostruttiva, anemia grave, glaucoma ad angolo chiuso, inibitori della PDE5, riociguat, generalmente la gravidanza", ciSp:"4.3",
+      alt:"Riduce l'effetto dell'alteplase e dell'eparina (4.5).",
+      ae:"cefalea, tachicardia riflessa",
+      ren:{ base:"le schede non ne parlano: nessuna regola scritta, <b>decide il centro</b>", p:"4.2, 5.2" } },
+    { id:"clevidipina", nome:"Clevidipina", n:"clevidipina", on:"2–3 min", dur:"5–15 min",
+      ds:"da <b>2 mg/h</b>, raddoppiabile ogni 90 secondi; mantenimento di solito 4–6 mg/h, <b>massimo 32 mg/h</b>", dsp:"4.2",
+      dose:"2 mg/h in infusione ev, aumentando ogni 2 min di 2 mg/h fino al bersaglio",
+      ciT:"", aoS:1,
+      sci:[ ["ostr","stenosi aortica grave (4.3); la stenosi mitralica e la cardiomiopatia ipertrofica ostruttiva non sono state studiate","4.4"] ],
+      sca:[ ["aas","la dissezione aortica non è stata studiata","4.4"], ["feo","il feocromocitoma non è stato studiato: decide il centro","4.4"], ["grav","in gravidanza solo se è evidente la necessità","4.6"], ["rene60","insufficienza renale: la scheda scrive insieme «non oggetto di studi specifici» e «aggiustamento non richiesto»: decide il centro","4.2"], ["epatica","insufficienza epatica: la scheda scrive insieme «non oggetto di studi specifici» e «aggiustamento non richiesto»: decide il centro","4.2"] ],
+      ciS:"stenosi aortica grave, alterazioni del metabolismo lipidico, allergia a soia, arachidi o uova", ciSp:"4.3",
+      alt:"Cautela se la frequenza non può aumentare per compensare: blocco di branca sinistra, pacing ventricolare (4.4). Indicazione della scheda: solo attorno a un intervento (4.1). Non oltre 1000 ml in 24 ore; oltre 72 ore l'esperienza è limitata (4.2).",
+      ae:"cefalea, tachicardia riflessa", centro:true,
+      ren:{ base:"la scheda scrive insieme «non oggetto di studi specifici» e «aggiustamento non richiesto»: con ClCr sotto 60 (lettura nostra) <b>decide il centro</b>", p:"4.2",
+            c30:"frasi doppie nella scheda, «non oggetto di studi specifici» e «aggiustamento non richiesto»: <b>decide il centro</b>", lt30:"frasi doppie nella scheda, «non oggetto di studi specifici» e «aggiustamento non richiesto»: <b>decide il centro</b>", dial:"frasi doppie nella scheda, «non oggetto di studi specifici» e «aggiustamento non richiesto»: <b>decide il centro</b>" } },
+    { id:"urapidil", nome:"Urapidil", n:"urapidil", on:"3–5 min", dur:"4–6 h",
+      ds:"bolo <b>10–50 mg</b> (25 mg; se dopo 2 min non basta altri 25, poi 50); infusione all'inizio non oltre 2 mg/min, mantenimento in media <b>9 mg/h</b>, non oltre 7 giorni", dsp:"4.2",
+      dose:"12,5–25 mg in bolo; 5–40 mg/h in infusione continua",
+      ciT:"",
+      sci:[ ["grav","gravidanza","4.3"], ["coart","stenosi dell'istmo aortico (coartazione)","4.3"] ],
+      sca:[ ["ostr","scompenso da stenosi aortica o mitralica","4.4"], ["rene60","insufficienza renale: «potrebbe essere necessario ridurre il dosaggio», senza dire quanto: decide il centro","4.2"], ["epatica","insufficienza epatica: «potrebbe essere necessario ridurre il dosaggio», senza dire quanto: decide il centro","4.2"] ],
+      ciS:"gravidanza e allattamento, stenosi dell'istmo aortico (coartazione), shunt artero-venoso; non con un ACE-inibitore (4.5)", ciSp:"4.3",
+      alt:"Cautela nel trauma cranico: descritto un aumento della pressione intracranica (4.4). Dopo un altro antipertensivo si aspetta che agisca e si riduce la dose (4.4). Anziani: dosi iniziali più basse (4.2).",
+      ae:"", centro:true,
+      ren:{ base:"con ClCr sotto 60 (lettura nostra) «potrebbe essere necessario ridurre il dosaggio», senza dire quanto: <b>decide il centro</b>; glicole propilenico: controllo clinico", p:"4.2, 4.4",
+            c30:"«potrebbe essere necessario ridurre il dosaggio», senza dire quanto: <b>decide il centro</b>", lt30:"«potrebbe essere necessario ridurre il dosaggio», senza dire quanto: <b>decide il centro</b>", dial:"nessuna dose: <b>decide il centro</b>" } },
+    { id:"fenoldopam", nome:"Fenoldopam", n:"fenoldopam", on:"5–15 min", dur:"30–60 min",
+      ds:"da <b>0,1 µg/kg/min</b>, +0,1 <b>non più spesso di ogni 10 min</b>; di solito 0,1–0,39, in un caso su cinque fino a 0,69 µg/kg/min", dsp:"4.2",
+      kgS:[ { t:"inizio e ogni aumento", a:0.1, b:0.1, u:"µg/min" }, { t:"di solito", a:0.1, b:0.39, u:"µg/min" }, { t:"fino a", a:0.69, b:0.69, u:"µg/min" } ],
       dose:"0,1 µg/kg/min in infusione ev, aumentando ogni 5 min di 0,05–0,1 µg/kg/min fino al bersaglio",
       kg:[ { t:"inizio", a:0.1, b:0.1, u:"µg/min" }, { t:"incremento", a:0.05, b:0.1, u:"µg/min" } ],
-      cau:["glaucoma"], ciT:"cautela nel glaucoma", ae:"" },
-    { id:"clevidipina", nome:"Clevidipina", on:"2–3 min", dur:"5–15 min",
-      dose:"2 mg/h in infusione ev, aumentando ogni 2 min di 2 mg/h fino al bersaglio",
-      ciT:"", ae:"cefalea, tachicardia riflessa" },
-    { id:"nicardipina", nome:"Nicardipina", on:"5–15 min", dur:"30–40 min",
+      diff:"la tabella aumenta ogni 5 min, la scheda non prima di 10",
+      cau:["glaucoma"], ciT:"cautela nel glaucoma",
+      sca:[ ["grav","controindicato nel primo trimestre; dopo, solo se il beneficio supera il rischio","4.6"] ],
+      ciS:"allergia ai solfiti; primo trimestre di gravidanza (4.6)", ciSp:"4.3",
+      alt:"Ipokaliemia comune (4.8).",
+      ae:"",
+      ren:{ base:"di norma nessun aggiustamento, nessun accumulo; contiene glicole propilenico: controllo clinico nell'insufficienza renale", p:"4.4" } },
+    { id:"clonidina", nome:"Clonidina", n:"clonidina ev", on:"30 min", dur:"4–6 h",
+      ds:"<b>150 µg in 10 min</b>, in almeno 10 ml, fino a 4 volte al giorno; in infusione 0,2 µg/kg/min, non oltre 0,5 e <b>non oltre 150 µg per infusione</b>", dsp:"4.2",
+      kgS:[ { t:"infusione", a:0.2, b:0.2, u:"µg/min" }, { t:"non oltre", a:0.5, b:0.5, u:"µg/min" } ],
+      dose:"150–300 µg in bolo ev in 5–10 min",
+      diff:"300 µg sono il doppio della dose singola della scheda",
+      ciT:"",
+      sci:[ ["bav","BAV di II o III grado","4.3"], ["bradi","bradiaritmia grave","4.3"], ["grav","gravidanza, la via ev deve essere evitata","4.6"], ["feo","non è efficace nell'ipertensione da feocromocitoma","4.4"] ],
+      sca:[ ["aop","arteriopatia ostruttiva periferica: estrema cautela","4.4"], ["rene60","insufficienza renale: dose da correggere sul grado di insufficienza e sulla risposta, senza dire quanto: decide il centro","4.2"] ],
+      ciS:"bradiaritmia grave da malattia del nodo del seno o da BAV di II o III grado", ciSp:"4.3",
+      alt:"Se si devono smettere una clonidina e un betabloccante presi a lungo: prima il betabloccante, poi la clonidina (4.4). Cautela con malattie cerebrovascolari, infarto recente, insufficienza coronarica grave (4.4).",
+      ae:"sedazione, ipertensione di rimbalzo", centro:true,
+      ren:{ base:"con ClCr sotto 60 (lettura nostra) dose da correggere sul grado di insufficienza e sulla risposta, senza dire quanto: <b>decide il centro</b>; nessuna dose in più dopo la dialisi", p:"4.2",
+            c30:"dose da correggere, senza dire quanto: <b>decide il centro</b>", lt30:"dose da correggere, senza dire quanto: <b>decide il centro</b>", dial:"dose da correggere, senza dire quanto: <b>decide il centro</b>; nessuna dose in più dopo la dialisi" } },
+    { id:"nicardipina", nome:"Nicardipina", n:"nicardipina ev, Francia", nc:true, on:"5–15 min", dur:"30–40 min",
+      ds:"da 3–5 mg/h per 15 min, +0,5–1 mg/h ogni 15 min, massimo 15 mg/h; mantenimento 2–4 mg/h", dsp:"4.2",
+      dg:"in gravidanza: da <b>1–5 mg/h</b>, ±0,5 mg/h dopo 30 min; nella pre-eclampsia di solito non oltre <b>4 mg/h</b>, massimo 15",
       dose:"5–15 mg/h in infusione ev: si parte da 5 mg/h, si aumenta ogni 15–30 min di 2,5 mg (così nella tabella) fino al bersaglio, poi si scende a 3 mg/h",
-      ci:["epatica"], ciT:"insufficienza epatica", ae:"cefalea, tachicardia riflessa" },
-    { id:"nitroglicerina", nome:"Nitroglicerina", on:"1–5 min", dur:"3–5 min",
-      dose:"5–200 µg/min in infusione ev, aumentando di 5 µg/min ogni 5 min",
-      ciT:"", ae:"cefalea, tachicardia riflessa" },
-    { id:"nitroprussiato", nome:"Nitroprussiato", on:"immediato", dur:"1–2 min",
+      ci:["epatica"], ciT:"insufficienza epatica", aoS:1,
+      sci:[ ["coart","coartazione aortica","4.3"], ["ostr","stenosi aortica severa","4.3"] ],
+      sca:[ ["grav","in gravidanza, con il magnesio: edema polmonare e ipotensione","4.4, 4.5"] ],
+      ciS:"stenosi aortica severa, coartazione, shunt artero-venoso, angina instabile, infarto da meno di 8 giorni", ciSp:"4.3",
+      ae:"cefalea, tachicardia riflessa",
+      ren:{ base:"con ClCr sotto 60 (lettura nostra) 1–5 mg/h, ±0,5 mg/h dopo 30 min, massimo 15 mg/h; non dializzabile", p:"4.2, 4.9" } },
+    { id:"nitroprussiato", nome:"Nitroprussiato", n:"nitroprussiato, Spagna", nc:true, on:"immediato", dur:"1–2 min",
+      ds:"0,5–8 µg/kg/min, in media 3; <b>se a 8 non basta entro 10 min si sospende</b>", dsp:"4.2",
+      kgS:[ { t:"infusione", a:0.5, b:8, u:"µg/min" }, { t:"in media", a:3, b:3, u:"µg/min" } ],
       dose:"0,3–10 µg/kg/min in infusione ev, aumentando di 0,5 µg/kg/min ogni 5 min fino al bersaglio",
       kg:[ { t:"infusione", a:0.3, b:10, u:"µg/min" }, { t:"incremento", a:0.5, b:0.5, u:"µg/min" } ],
-      rel:["epatica","renale"], ciT:"insufficienza epatica o renale (relativa)", ae:"intossicazione da cianuro", rene:true },
-    { id:"enalaprilat", nome:"Enalaprilat", on:"5–15 min", dur:"4–6 h",
+      diff:"la tabella arriva a 10 µg/kg/min, la scheda si ferma a 8",
+      rel:["epatica","rene60"], ciT:"insufficienza epatica o renale (relativa)", aoS:1,
+      sci:[ ["coart","coartazione aortica","4.3"], ["pde5","riociguat, se è lui il farmaco in corso","4.3"] ],
+      sca:[ ["grav","in gravidanza solo se il beneficio supera il rischio","4.6"] ],
+      ciS:"coartazione, shunt artero-venoso, anemia o ipovolemia non corrette, circolazione cerebrale inadeguata, riociguat", ciSp:"4.3",
+      alt:"Oltre 2 µg/kg/min, salvo trattamenti brevi, il cianuro può diventare tossico (4.4).",
+      ae:"intossicazione da cianuro",
+      ren:{ base:"insufficienza renale: controindicazione <b>relativa</b> nella Tab. S13; nessuna dose nella scheda, dosare il tiocianato: <b>decide il centro</b>", p:"4.4, 5.2" } },
+    { id:"enalaprilat", nome:"Enalaprilat", n:"enalaprilat, Romania", nc:true, on:"5–15 min", dur:"4–6 h",
+      ds:"1,25 mg in almeno 5 min, ogni 6 ore; 0,625 mg con un diuretico in corso", dsp:"4.2",
       dose:"0,625–1,25 mg in bolo ev",
-      ci:["angioedema"], ciT:"storia di angioedema", ae:"", ras:true },
-    { id:"urapidil", nome:"Urapidil", on:"3–5 min", dur:"4–6 h",
-      dose:"12,5–25 mg in bolo; 5–40 mg/h in infusione continua",
-      ciT:"", ae:"" },
-    { id:"clonidina", nome:"Clonidina", on:"30 min", dur:"4–6 h",
-      dose:"150–300 µg in bolo ev in 5–10 min",
-      ciT:"", ae:"sedazione, ipertensione di rimbalzo" },
-    { id:"fentolamina", nome:"Fentolamina", on:"immediato", dur:"meno di 5 min",
+      ci:["angioedema"], ciT:"storia di angioedema", aoS:1,
+      sca:[ ["ostr","stenosi aortica o mitralica, cardiomiopatia ipertrofica: cautela, da evitare se l'ostruzione è significativa","4.4"] ],
+      ciS:"angioedema di qualunque causa, secondo e terzo trimestre di gravidanza, sacubitril/valsartan", ciSp:"4.3",
+      ae:"", ras:true,
+      ren:{ base:"ClCr sotto 30: si parte da 0,625 mg; dialisi: 0,625 mg ogni 6 ore", p:"4.2" } },
+    { id:"fentolamina", nome:"Fentolamina", n:"fentolamina, Paesi Bassi", nc:true, on:"immediato", dur:"meno di 5 min",
+      ds:"2–5 mg ev, ripetibili sotto controllo della pressione (crisi del feocromocitoma)", dsp:"4.2",
       dose:"5 mg in bolo ev; boli aggiuntivi ogni 10 min se servono",
-      ciT:"ipersensibilità, infarto miocardico", ciNonValutate:true, ae:"dolore in sede d'iniezione, congestione nasale, bruciore o dolore oculare" }
+      ciT:"ipersensibilità, infarto miocardico",
+      sci:[ ["grav","gravidanza, non è raccomandata","4.6"], ["ipo","ipotensione","4.3"] ],
+      ciS:"ogni coronaropatia, anche angina o infarto pregressi, ipotensione, allergia ai solfiti", ciSp:"4.3",
+      ae:"dolore in sede d'iniezione, congestione nasale, bruciore o dolore oculare",
+      ren:{ base:"nessuno studio nell'insufficienza renale: con ClCr sotto 60 (lettura nostra) nessuna dose, <b>decide il centro</b>", p:"4.2, 4.4" } }
   ];
   var ETI = { asma:"asma", bav:"BAV di II o III grado", scompenso:"scompenso sistolico", bradi:"bradicardia",
-              epatica:"insufficienza epatica", renale:"insufficienza renale", glaucoma:"glaucoma", angioedema:"pregresso angioedema" };
+              epatica:"insufficienza epatica", rene60:"insufficienza renale", glaucoma:"glaucoma", angioedema:"pregresso angioedema" };
   var DOM = { pas:[60, 300], pad:[30, 200], ore:[0, 2000], minuti:[0, 2000], peso:[30, 250] };
   var GRAV = { pe:1, peedema:1, gravsev:1 };
 
@@ -545,68 +688,112 @@ html.js.motore-ko #nomotore{display:block}
       return R;
     }
     if (q === "urgenza") { R.chip = "per os, di norma a domicilio"; R.k = "k1"; if (p.ok) R.sopra180 = (p.s >= 180 || p.d >= 110); return R; }
+    if (q === "aas") {
+      R.chip = "PAS &lt;120 e FC ≤60"; R.k = "k4";
+      if (p.ok) { R.giu = p.s < 120; R.bassa = p.s < 90; }
+      return R;
+    }
     if (q === "feo") { R.chip = "nessun numero nella fonte"; R.k = "kx"; return R; }
     if (q === "cocaina") { R.chip = "nessun numero nella fonte"; R.k = "kx"; return R; }
     return { chip:"—", k:"kx", perche:"quadro sconosciuto" };
   }
 
-  /* stato di un farmaco della S13 davanti agli ingressi: 0 libero, 1 cautela, 2 controindicato */
+  /* le condizioni che comandano: caselle, quadro, clearance, sistolica */
+  function cond(k, s) {
+    if (k === "grav") return !!GRAV[s.quadro];
+    if (k === "ich") return s.quadro === "ich";
+    if (k === "aas") return s.quadro === "aas";
+    if (k === "feo") return s.quadro === "feo";
+    if (k === "feoNoAlfa") return s.quadro === "feo" && !s.alfa;
+    if (k === "rene60") return s.clcr === "c30" || s.clcr === "lt30" || s.clcr === "dial";
+    if (k === "rene30") return s.clcr === "lt30" || s.clcr === "dial";
+    if (k === "ipo") return s.pas !== null && !fuori(s.pas, "pas") && s.pas < 90;
+    return !!s[k];
+  }
+  function sch(f, p) { return ' <span class="pg">scheda tecnica di ' + f.n + (p ? ", " + p : "") + "</span>"; }
+  /* stato di un farmaco davanti agli ingressi: 0 libero, 1 cautela, 2 controindicato */
   function statoFarmaco(f, s) {
-    var t = 0, m = [], i;
-    var ci = f.ci || [], cau = f.cau || [], rel = f.rel || [];
-    for (i = 0; i < ci.length; i++) if (s[ci[i]]) { t = 2; m.push("controindicato: " + ETI[ci[i]] + " <span class=\"pg\">" + PS13 + "</span>"); }
-    for (i = 0; i < rel.length; i++) if (s[rel[i]]) { t = 2; m.push("controindicazione relativa: " + ETI[rel[i]] + " <span class=\"pg\">" + PS13 + "</span>"); }
-    for (i = 0; i < cau.length; i++) if (s[cau[i]]) { if (t < 1) t = 1; m.push("cautela: " + ETI[cau[i]] + " <span class=\"pg\">" + PS13 + "</span>"); }
-    if (f.bb && s.quadro === "cocaina") { if (t < 1) t = 1; m.push("cautela: beta-bloccante con cocaina o metanfetamina <span class=\"pg\">ESC 2024, p. 3984</span>"); }
+    var t = 0, m = [], i, x;
+    var ci = f.ci || [], cau = f.cau || [], rel = f.rel || [], sci = f.sci || [], sca = f.sca || [];
+    for (i = 0; i < ci.length; i++) if (cond(ci[i], s)) { t = 2; m.push("controindicato: " + ETI[ci[i]] + " <span class=\"pg\">" + PS13 + "</span>"); }
+    for (i = 0; i < sci.length; i++) { x = sci[i]; if (cond(x[0], s)) { t = 2; m.push("controindicato: " + x[1] + sch(f, x[2])); } }
+    for (i = 0; i < rel.length; i++) if (cond(rel[i], s)) { t = 2; m.push("controindicazione relativa: " + ETI[rel[i]] + " <span class=\"pg\">" + PS13 + "</span>"); }
     if (f.ras && GRAV[s.quadro]) { t = 2; m.push("RAS-bloccante in gravidanza: non raccomandato " + corPill("III", "B") + " <span class=\"pg\">ESC 2024, Rec. Table 22, p. 3971</span>"); }
+    for (i = 0; i < cau.length; i++) if (cond(cau[i], s)) { if (t < 1) t = 1; m.push("cautela: " + ETI[cau[i]] + " <span class=\"pg\">" + PS13 + "</span>"); }
+    for (i = 0; i < sca.length; i++) { x = sca[i]; if (cond(x[0], s)) { if (t < 1) t = 1; m.push("cautela: " + x[1] + sch(f, x[2])); } }
+    if (f.bb && s.quadro === "cocaina") { if (t < 1) t = 1; m.push("cautela: beta-bloccante con cocaina o metanfetamina <span class=\"pg\">ESC 2024, p. 3984</span>"); }
+    if (!f.bb && s.quadro === "aas") { if (t < 1) t = 1; m.push("cautela: <b>solo dopo il betabloccante</b>, per evitare la tachicardia riflessa <span class=\"pg\">ESC 2024 aorta, p. 3622</span>" + (f.aoS ? "" : "; la linea guida sull'aorta non lo nomina")); }
     return { t:t, m:m };
   }
-  function dosiPeso(f, peso) {
-    if (!f.kg) return null;
+  /* fonte: "s" = scheda tecnica, altrimenti Tab. S13 */
+  function dosiPeso(f, peso, fonte) {
+    var K = fonte === "s" ? f.kgS : f.kg;
+    if (!K) return null;
     if (peso === null) return { perche:"inserisci il peso per il conto in mg" };
     if (fuori(peso, "peso")) return { perche:"peso fuori dal dominio (30–250 kg): nessun conto" };
     var r = [], i, k, a, b;
-    for (i = 0; i < f.kg.length; i++) {
-      k = f.kg[i]; a = k.a * peso; b = k.b * peso;
+    for (i = 0; i < K.length; i++) {
+      k = K[i]; a = k.a * peso; b = k.b * peso;
       r.push({ t:k.t, v:(k.a === k.b ? nf(a) : nf(a) + "–" + nf(b)) + " " + k.u });
     }
     return { r:r };
   }
   function perId(id) { for (var i = 0; i < F.length; i++) if (F[i].id === id) return F[i]; return null; }
 
-  /* i farmaci che la linea guida nomina per il quadro, dove li nomina */
+  /* i farmaci che la linea guida nomina per il quadro, dove li nomina.
+     nc: nominati ma non in commercio in Italia; dopo: solo dopo i primi;
+     fuoriLg: in commercio, ma la linea guida qui non lo nomina */
   function nominati(q) {
-    if (q === "pe") return { cor:["I","C"], f:"Rec. Table 33, p. 3985", voci:[ { id:"labetalolo", via:"ev" }, { id:"nicardipina", via:"ev" } ], mg:true, alt:true };
-    if (q === "peedema") return { cor:["I","C"], f:"Rec. Table 33, p. 3985", voci:[ { id:"nitroglicerina", via:"ev in infusione" } ], mg:true };
-    if (q === "gravsev") return { cor:["I","C"], f:"Rec. Table 33, p. 3985", voci:[
+    if (q === "pe") return { cor:["I","C"], f:E + "Rec. Table 33, p. 3985", voci:[ { id:"labetalolo", via:"ev" } ], nc:[ { id:"nicardipina", via:"ev" } ], mg:true, alt:true };
+    if (q === "peedema") return { cor:["I","C"], f:E + "Rec. Table 33, p. 3985", voci:[ { id:"nitroglicerina", via:"ev in infusione" } ], mg:true, alt:true };
+    if (q === "gravsev") return { cor:["I","C"], f:E + "Rec. Table 33, p. 3985", voci:[
       { id:"labetalolo", via:"ev" },
       { nome:"Metildopa", via:"per os", dv:"dose per la crisi non nella fonte" },
-      { nome:"Nifedipina", via:"per os", dv:"dose per la crisi non nella fonte" },
-      { nome:"Idralazina", via:"ev — seconda linea", dv:"la dose ev non è nella Tab. S13" } ] };
-    if (q === "feo") return { cor:null, f:"§ 9.14.4, p. 3983", voci:[
-      { id:"fentolamina", via:"ev — alfa-1-bloccante" },
-      { nome:"Doxazosina", via:"ev — alfa-1-bloccante", dv:"dose non nella fonte" },
-      { nome:"Terazosina", via:"ev — alfa-1-bloccante", dv:"dose non nella fonte" },
-      { id:"labetalolo", via:"ev, bolo in 1 min poi infusione", twice:true } ], alt:true };
+      { nome:"Nifedipina", via:"per os", dv:"dose per la crisi non nella fonte" } ],
+      nc:[ { nome:"Idralazina", via:"ev, seconda linea", dv:"la dose ev non è nella Tab. S13" } ] };
+    if (q === "feo") return { cor:null, f:E + "§ 9.14.4, p. 3983", voci:[ { id:"labetalolo", via:"ev", twice:true } ],
+      fuoriLg:[ { id:"urapidil", via:"ev, alfa-1-bloccante" } ],
+      nc:[ { id:"fentolamina", via:"ev, alfa-1-bloccante" },
+           { nome:"Doxazosina", via:"ev, alfa-1-bloccante", dv:"dose non nella fonte", os:true },
+           { nome:"Terazosina", via:"ev, alfa-1-bloccante", dv:"dose non nella fonte", os:true } ], alt:true };
+    if (q === "aas") return { cor:["I","B"], f:AO, voci:[ { id:"labetalolo", via:"ev, prima scelta" }, { id:"esmololo", via:"ev" } ],
+      dopo:[ { id:"nitroglicerina", via:"ev, nitrato" }, { id:"clevidipina", via:"ev, diidropiridinico" } ],
+      nc:[ { id:"nicardipina", via:"ev, diidropiridinico" }, { id:"nitroprussiato", via:"ev, nella Fig. 31" } ], alt:true };
     return null;
+  }
+  function smista(voci, s) {
+    var liberi = [], ko = [], i, v, f, st;
+    for (i = 0; i < (voci || []).length; i++) {
+      v = voci[i]; f = v.id ? perId(v.id) : null;
+      st = f ? statoFarmaco(f, s) : { t:0, m:[] };
+      (st.t === 2 ? ko : liberi).push({ v:v, f:f, st:st });
+    }
+    return { liberi:liberi, ko:ko };
   }
   /* separa i nominati liberi da quelli controindicati */
   function scelta(s) {
     var n = nominati(s.quadro);
     if (!n) return null;
-    var liberi = [], ko = [], i, v, f, st;
-    for (i = 0; i < n.voci.length; i++) {
-      v = n.voci[i]; f = v.id ? perId(v.id) : null;
-      st = f ? statoFarmaco(f, s) : { t:0, m:[] };
-      (st.t === 2 ? ko : liberi).push({ v:v, f:f, st:st });
-    }
-    return { n:n, liberi:liberi, ko:ko };
+    var a = smista(n.voci, s), d = smista(n.dopo, s), g = smista(n.fuoriLg, s), c = smista(n.nc, s);
+    return { n:n, liberi:a.liberi, ko:a.ko, dopo:d, fuoriLg:g, nc:c.liberi.concat(c.ko) };
   }
   function repertorio(s) {
     var out = [], i;
     for (i = 0; i < F.length; i++) out.push({ f:F[i], st:statoFarmaco(F[i], s), i:i });
-    out.sort(function (a, b) { return a.st.t - b.st.t || a.i - b.i; });
+    out.sort(function (a, b) { return (a.f.nc ? 1 : 0) - (b.f.nc ? 1 : 0) || a.st.t - b.st.t || a.i - b.i; });
     return out;
+  }
+  /* che cosa scrive la barra «Farmaco» */
+  function barraFarmaco(s) {
+    var q = s.quadro, nn = [], i;
+    if (q === "") return { k:"kx", t:"—" };
+    if (q === "urgenza") return { k:"k1", t:"per os" };
+    var sc = scelta(s);
+    if (!sc) return { k:"kx", t:"repertorio S13" };
+    for (i = 0; i < sc.liberi.length; i++) nn.push((sc.liberi[i].f ? sc.liberi[i].f.nome : sc.liberi[i].v.nome).toLowerCase());
+    if (nn.length) return { k:"k1", t:nn.join(" / ") + (sc.n.mg ? " + Mg" : "") };
+    if (sc.fuoriLg.liberi.length) return { k:"k3", t:sc.fuoriLg.liberi[0].f.nome.toLowerCase() + " (non nominato dalla ESC)" };
+    return { k:"k4", t:q === "aas" ? "betabloccanti controindicati" : "nominati controindicati" };
   }
 
   /* ═══ STATO E DISEGNO ═════════════════════════════════════════════════ */
@@ -634,7 +821,8 @@ html.js.motore-ko #nomotore{display:block}
       quadro:radio("quadro"), pas:num("pas"), pad:num("pad"), ore:num("ore"), rip:radio("rip"),
       minuti:num("minuti"), eclampsia:ck("eclampsia"), proteinuria:ck("proteinuria"), neuro:ck("neuro"), duefarm:ck("duefarm"),
       peso:num("peso"), asma:ck("asma"), bav:ck("bav"), scompenso:ck("scompenso"), bradi:ck("bradi"),
-      epatica:ck("epatica"), renale:ck("renale"), glaucoma:ck("glaucoma"), angioedema:ck("angioedema")
+      epatica:ck("epatica"), glaucoma:ck("glaucoma"), angioedema:ck("angioedema"),
+      bpco:ck("bpco"), ostr:ck("ostr"), coart:ck("coart"), pde5:ck("pde5"), aop:ck("aop"), alfa:ck("alfa"), clcr:radio("clcr")
     };
   }
 
@@ -712,11 +900,20 @@ html.js.motore-ko #nomotore{display:block}
     } else if (b.q === "gravsev") {
       h += passo("1", "Ipertensione severa in gravidanza senza pre-eclampsia: può servire una terapia acuta; si associa a esiti avversi materni e perinatali indipendenti dalla pre-eclampsia" + pgs(E + "p. 3985") + ". La fonte <b>non dà un bersaglio numerico</b> né una finestra per questo quadro.");
       h += passo("2", "Se c'è pre-eclampsia, il quadro è l'altro: bersaglio &lt;160/105 entro 150–180 min" + pgs(E + "p. 3985") + ".");
+    } else if (b.q === "aas") {
+      h += passo("1", "<b>Subito PAS &lt;120 mmHg e frequenza ≤60/min</b> " + corPill("I", "B") + pgs(AO) + (p.ok ? ": PAS inserita " + p.s + (b.giu ? ", <b>già sotto 120</b>: resta la frequenza" : ", deve scendere di <b>più di " + (p.s - 120) + " mmHg</b>") : "") + ".");
+      if (b.bassa) h += nota("stop", "<b>PAS sotto 90:</b> labetalolo, esmololo e metoprololo sono controindicati con un'ipotensione grave, la nitroglicerina sotto 90 mmHg <span class=\"pg\">schede tecniche, 4.3</span>. Qui non si propone niente che abbassi la pressione.");
+      h += passo("2", "<b>Prima il betabloccante ev</b>, labetalolo o esmololo " + corPill("I", "B") + "; <b>solo dopo</b>, se serve, un vasodilatatore ev, diidropiridinico o nitrato " + corPill("I", "B") + pgs(AO) + ". Il vasodilatatore da solo dà tachicardia riflessa" + pgs("ESC 2024 aorta, p. 3622") + ".");
+      h += passo("3", "Con <b>ischemia midollare o danno cerebrale</b> si mantiene una pressione media più alta " + corPill("I", "B") + pgs(AO) + "; con una malperfusione si può tollerare una pressione più alta" + pgs("ESC 2024 aorta, p. 3622") + ". Nessuna delle due righe dà un numero.");
+      h += passo("4", "Linea arteriosa, ECG continuo e terapia intensiva " + corPill("I", "B") + "; controllo del dolore " + corPill("I", "C") + pgs(AO) + ".");
+      h += nota("info", "Qui ci sono solo il bersaglio e i farmaci della pressione. <b>Diagnosi, imaging e chirurgia</b> sono nel Tool Sospetta AAS.");
     } else if (b.q === "feo") {
-      var labKo = statoFarmaco(perId("labetalolo"), s).t === 2;
-      h += passo("1", "La crisi adrenergica è un'emergenza ipertensiva: <b>alfa-1-bloccante ev</b> (fentolamina, doxazosina o terazosina) <b>oppure labetalolo</b>" + pgs(E + "p. 3983") + ". La fonte non dà un bersaglio numerico per questo quadro.");
-      if (labKo) h += nota("stop", "<b>Qui il labetalolo è controindicato</b> da quanto hai segnato" + pgs(PS13) + ": resta l'alfa-1-bloccante ev.");
-      else h += passo("2", "Il labetalolo, titolato in infusione, ha anche azione alfa-bloccante ed evita la tachicardia col beta-blocco" + pgs(E + "p. 3983") + ".");
+      var labSt = statoFarmaco(perId("labetalolo"), s);
+      h += passo("1", "La crisi adrenergica è un'emergenza ipertensiva. La linea guida nomina un <b>alfa-1-bloccante ev</b> (fentolamina, doxazosina o terazosina) <b>oppure il labetalolo</b>" + pgs(E + "p. 3983") + ", senza un bersaglio numerico.");
+      h += nota("stop", "<b>Nessuno dei tre alfa-1-bloccanti ev è in commercio in Italia</b>: doxazosina e terazosina ci sono solo per bocca" + pgs("AIFA, 23/12/2026") + ".");
+      if (!s.alfa) h += nota("stop", "<b>Senza un blocco alfa già adeguato il labetalolo non si propone</b>: è controindicato nel feocromocitoma non trattato, e si dà solo dopo un blocco alfa adeguato" + pgs("scheda tecnica di labetalolo, 4.3, 4.4") + ". L'unico alfa-1-bloccante ev in commercio è l'<b>urapidil</b>, indicato nelle urgenze ed emergenze ipertensive" + pgs("scheda tecnica di urapidil, 4.1, 5.1") + ": la linea guida qui <b>non lo nomina</b>, quindi <b>decide il centro</b>.");
+      else if (labSt.t === 2) h += nota("stop", "<b>Qui il labetalolo è controindicato</b> da quanto hai segnato: resta l'urapidil, unico alfa-1-bloccante ev in commercio, che la linea guida qui <b>non nomina</b>: <b>decide il centro</b>.");
+      else h += passo("2", "Blocco alfa adeguato: il labetalolo, titolato in infusione, ha anche azione alfa-bloccante ed evita la tachicardia col beta-blocco" + pgs(E + "p. 3983") + ".");
       h += passo("3", "Dopo: exeresi del tumore con preparazione farmacologica adeguata; attenzione all'ipovolemia periferica e all'ipotensione dopo l'exeresi" + pgs(E + "p. 3983") + ".");
     } else if (b.q === "cocaina") {
       h += passo("1", "Rialzi acuti e severi da simpaticomimetici come metanfetamina o cocaina: <b>cautela con i beta-bloccanti</b>" + pgs(E + "p. 3984") + ". La fonte non dà un bersaglio numerico né un farmaco di scelta.");
@@ -725,33 +922,47 @@ html.js.motore-ko #nomotore{display:block}
     return h;
   }
 
-  function schedaFarmaco(f, st, peso, extra) {
+  function contoPeso(f, st, s, fonte) {
+    var dp = dosiPeso(f, s.peso, fonte);
+    if (!dp) return "";
+    if (st.t === 2) return '<br><span class="muted">— conto sul peso non fatto: il farmaco è controindicato da quanto hai segnato</span>';
+    if (f.centro && cond("rene60", s)) return '<br><span class="muted">— conto sul peso non fatto: con questa clearance la scheda non dà una dose, decide il centro</span>';
+    if (!dp.r) return '<br><span class="muted">— ' + dp.perche + "</span>";
+    var c = [];
+    for (var i = 0; i < dp.r.length; i++) c.push(dp.r[i].t + " <b>" + dp.r[i].v + "</b>");
+    return '<br><span class="calc">Per ' + nf(s.peso) + " kg di peso reale: " + c.join(" · ") + "</span>";
+  }
+  function reneTesto(f, s) {
+    var r = f.ren, x = s.clcr;
+    if (x === "ge60") return "ClCr ≥60: nessuna riduzione scritta" + sch(f, r.p);
+    if (x === "") return r.base + sch(f, r.p);
+    var et = { c30:"ClCr 30–59", lt30:"ClCr &lt;30", dial:"dialisi" }[x];
+    return "<b>" + et + ":</b> " + (r[x] || r.base) + sch(f, r.p);
+  }
+  function schedaFarmaco(f, st, s, extra) {
     var cls = "farm" + (st.t ? " t" + st.t : "");
     var tag = st.t === 2 ? chip("k4", "non proposto") : (st.t === 1 ? chip("k3", "cautela") : "");
     var h = '<div class="' + cls + '" data-farmaco="' + f.id + '"><div class="farm-h"><span class="farm-n">' + f.nome + "</span>" + tag + (extra || "") + "</div>";
+    if (f.nc) h += '<div style="font-size:13px;margin-bottom:4px"><b>— ' + NC + ".</b> Dalle fonti:</div>";
     if (st.m.length) h += '<div style="font-size:13px;margin-bottom:4px">' + st.m.join("<br>") + "</div>";
     h += "<dl>";
-    h += "<dt>Inizio · durata</dt><dd>" + f.on + " · " + f.dur + "</dd>";
-    h += "<dt>Dose</dt><dd>" + f.dose + pgs(PS13);
-    var dp = dosiPeso(f, peso);
-    if (dp && st.t === 2) h += '<br><span class="muted">— conto sul peso non fatto: il farmaco è controindicato da quanto hai segnato</span>';
-    else if (dp) {
-      if (dp.r) {
-        var c = [];
-        for (var i = 0; i < dp.r.length; i++) c.push(dp.r[i].t + " <b>" + dp.r[i].v + "</b>");
-        h += '<br><span class="calc">Per ' + nf(peso) + " kg di peso reale: " + c.join(" · ") + "</span>";
-      } else h += '<br><span class="muted">— ' + dp.perche + "</span>";
-    }
-    h += "</dd>";
-    h += "<dt>Controindicazioni</dt><dd>" + (f.ciT ? f.ciT : '<span class="muted">nessuna nella tabella</span>') + (f.ciNonValutate ? ' <span class="muted">(non fra gli ingressi: valutale tu)</span>' : "") + "</dd>";
-    h += "<dt>Effetti avversi</dt><dd>" + (f.ae ? f.ae : '<span class="muted">nessuno nella tabella</span>') + "</dd>";
-    h += "<dt>Rene</dt><dd>" + (f.rene ? "insufficienza renale: controindicazione <b>relativa</b>" + pgs(PS13) : "non riportato dalla fonte — " + DV) + "</dd>";
+    h += "<dt>Dose, scheda tecnica</dt><dd>";
+    if (f.dg && GRAV[s.quadro]) h += f.dg + sch(f, f.dsp) + '<br><span class="muted">Schema generale, non della gravidanza: ' + f.ds + "</span>";
+    else h += f.ds + sch(f, f.dsp);
+    h += contoPeso(f, st, s, "s") + "</dd>";
+    h += "<dt>Dose, Tab. S13</dt><dd>" + f.dose + pgs(PS13) + contoPeso(f, st, s, "t") + (f.diff ? '<br><span class="muted">Differenza: ' + f.diff + ".</span>" : "") + "</dd>";
+    h += "<dt>Inizio · durata</dt><dd>" + f.on + " · " + f.dur + pgs(PS13) + "</dd>";
+    h += "<dt>Controindicazioni</dt><dd>" + f.ciS + sch(f, f.ciSp) + (f.ciT ? ". <b>Tab. S13:</b> " + f.ciT + pgs(PS13) : "") + ".</dd>";
+    h += "<dt>Rene</dt><dd>" + reneTesto(f, s) + ".</dd>";
+    if (f.alt) h += "<dt>Da sapere</dt><dd>" + f.alt + sch(f, "") + "</dd>";
+    h += "<dt>Effetti avversi</dt><dd>" + (f.ae ? f.ae + pgs(PS13) : '<span class="muted">nessuno nella tabella</span>') + "</dd>";
     h += "</dl></div>";
     return h;
   }
-  function schedaSenzaS13(v, s) {
-    var h = '<div class="farm" data-farmaco="' + v.nome.toLowerCase() + '"><div class="farm-h"><span class="farm-n">' + v.nome + '</span><span class="muted">' + v.via + "</span></div><dl>";
-    h += "<dt>Dose</dt><dd>" + v.dv + " — " + DV + "</dd>";
+  function schedaSenzaS13(v, nc) {
+    var h = '<div class="farm" data-farmaco="' + v.nome.toLowerCase() + '"><div class="farm-h"><span class="farm-n">' + v.nome + '</span><span class="muted">' + v.via + "</span></div>";
+    if (nc) h += '<div style="font-size:13px;margin-bottom:4px"><b>— ' + (v.os ? "per via ev " : "") + NC + (v.os ? "; c'è solo per bocca" : "") + ".</b></div>";
+    h += "<dl><dt>Dose</dt><dd>" + v.dv + " — " + DV + "</dd>";
     h += "<dt>Controindicazioni</dt><dd>non nella Tab. S13 — " + DV + "</dd>";
     h += "<dt>Rene</dt><dd>non riportato dalla fonte — " + DV + "</dd></dl></div>";
     return h;
@@ -766,31 +977,49 @@ html.js.motore-ko #nomotore{display:block}
         (s.angioedema ? " Pregresso angioedema segnato: la Tab. S13 lo dà come controindicazione dell'enalaprilat (ACE-inibitore); per il captopril la fonte non lo dice — " + DV + "." : "") +
         ((s.asma || s.bav || s.scompenso || s.bradi) ? " Il metoprololo ev è controindicato da quanto hai segnato" + pgs(PS13) + "; per la via orale la fonte non lo dice — " + DV + "." : ""));
     if (q === "ictus" || q === "ich") return h + nota("info", "La linea guida dà il bersaglio ma <b>non nomina un farmaco</b> per " + (q === "ich" ? "l'emorragia intracerebrale" : "l'ictus ischemico") + " (§§ 10.2–10.3" + pgs(E + "p. 3984") + "). Il repertorio della Tab. S13 è sotto: la tabella non associa farmaco e quadro.");
-    if (q === "cocaina") return h + nota("", "La linea guida non nomina un farmaco: chiede solo <b>cautela con i beta-bloccanti</b>" + pgs(E + "p. 3984") + ". Nel repertorio sotto esmololo, metoprololo e labetalolo sono segnati «cautela».");
+    if (q === "cocaina") return h + nota("", "La linea guida non nomina un farmaco: chiede solo <b>cautela con i beta-bloccanti</b>" + pgs(E + "p. 3984") + ". Nel repertorio sotto labetalolo, esmololo e metoprololo sono segnati «cautela».");
 
     var sc = scelta(s), n = sc.n, i;
-    h += nota("info", "Nominati " + (n.cor ? corPill(n.cor[0], n.cor[1]) + " " : "") + pgs(E + n.f) + (q === "feo" ? "; la fonte non dà una classe per questa scelta." : "."));
+    h += nota("info", "Nominati " + (n.cor ? corPill(n.cor[0], n.cor[1]) + " " : "") + pgs(n.f) + (q === "feo" ? "; la fonte non dà una classe per questa scelta." : "."));
+    if (q === "aas") h += '<div class="grp">Primo passo: il betabloccante, per la frequenza</div>';
     for (i = 0; i < sc.liberi.length; i++) {
       var x = sc.liberi[i];
       if (x.f) {
-        var ex = '<span class="muted">' + x.v.via + "</span>";
-        h += schedaFarmaco(x.f, x.st, s.peso, ex);
-        if (x.v.twice) h += nota("inc", "Nel § 9.14.4 il labetalolo ev è «1–2 mg/kg <b>twice weekly</b>» in bolo in 1 min, poi infusione" + pgs(E + "p. 3983") + ": «due volte alla settimana» non ha senso per un bolo in crisi, e la dose non coincide con la Tab. S13. Lo strumento mostra la dose della S13 e non fa il conto su quella del testo; la frequenza è " + DV + ".");
-      } else h += schedaSenzaS13(x.v, s);
+        h += schedaFarmaco(x.f, x.st, s, '<span class="muted">' + x.v.via + "</span>");
+        if (x.v.twice) h += nota("inc", "Nel § 9.14.4 il labetalolo ev è «1–2 mg/kg <b>twice weekly</b>» in bolo in 1 min, poi infusione" + pgs(E + "p. 3983") + ": «due volte alla settimana» non ha senso per un bolo in crisi, e la dose non coincide né con la scheda tecnica né con la Tab. S13. Lo strumento mostra quelle due e non fa il conto su questa; la frequenza è " + DV + ".");
+      } else h += schedaSenzaS13(x.v);
     }
-    if (n.alt && sc.liberi.length === 0) h += nota("stop", "<b>Nessuno dei farmaci nominati</b> è utilizzabile con le controindicazioni segnate. La linea guida non nomina un'alternativa per questo quadro: la scelta resta clinica, sul repertorio della Tab. S13 qui sotto.");
+    if (n.alt && sc.liberi.length === 0 && q !== "aas" && q !== "feo") h += nota("stop", "<b>Nessuno dei farmaci nominati e in commercio</b> è utilizzabile con le controindicazioni segnate. La linea guida non nomina un'alternativa per questo quadro: la scelta resta clinica, sul repertorio qui sotto.");
+    if (q === "aas" && sc.liberi.length === 0) h += nota("stop", "<b>Betabloccanti controindicati.</b> Da considerare un calcioantagonista <b>non diidropiridinico</b> ev " + corPill("IIa", "B") + pgs(AO) + "; la Fig. 31 nomina diltiazem o verapamil. Il diltiazem ev non è in commercio in Italia. Il verapamil ev c'è, ma né la linea guida né la Tab. S13 ne danno la dose per questo quadro — " + DV + "." +
+      ((s.bav || s.bradi || s.scompenso || cond("ipo", s)) ? " <b>Con quanto hai segnato va escluso anche lui</b>: BAV di II o III grado, bradicardia, funzione sistolica ridotta e sistolica sotto 90 sono fra le sue controindicazioni" + pgs("scheda tecnica di verapamil, 4.3") + "." : ""));
+    if (q === "aas") {
+      h += '<div class="grp">Solo dopo il betabloccante, se la sistolica resta ≥120</div>';
+      for (i = 0; i < sc.dopo.liberi.length; i++) h += schedaFarmaco(sc.dopo.liberi[i].f, sc.dopo.liberi[i].st, s, '<span class="muted">' + sc.dopo.liberi[i].v.via + "</span>");
+      if (!sc.dopo.liberi.length) h += nota("stop", "Nitroglicerina e clevidipina sono controindicate da quanto hai segnato.");
+    }
+    if (sc.fuoriLg.liberi.length || sc.fuoriLg.ko.length) {
+      h += '<div class="grp">In commercio in Italia, ma non nominato dalla linea guida per questo quadro: decide il centro</div>';
+      var fl = sc.fuoriLg.liberi.concat(sc.fuoriLg.ko);
+      for (i = 0; i < fl.length; i++) h += schedaFarmaco(fl[i].f, fl[i].st, s, '<span class="muted">' + fl[i].v.via + "</span>");
+    }
     if (n.mg) {
       h += '<div class="grp">Magnesio solfato</div>';
       h += passo("Mg", "<b>4 g ev in 5 min, poi 1 g/h ev</b>; oppure <b>5 g im in ciascun gluteo, poi 5 g im ogni 4 h</b>" + pgs(E + "p. 3985") + (q === "pe" ? ". Con labetalolo o nicardipina nella crisi " + corPill("I", "C") + pgs(E + "Rec. Table 33, p. 3985") : "") + ".");
       h += nota(b.mg ? "info" : "", "Il testo lo raccomanda per l'<b>eclampsia</b> e per la pre-eclampsia con ipertensione severa e <b>proteinuria</b>, o con <b>sintomi o segni neurologici</b>" + pgs(E + "p. 3985") + (b.mg ? ": " + motiviMg(s).join(", ") + "." : ": <b>nessuno dei tre è segnato</b>.") );
-      h += nota(s.renale ? "stop" : "", "<b>Rene:</b> la fonte non dà un aggiustamento del magnesio per la funzione renale — " + DV + (s.renale ? ". <b>Insufficienza renale segnata</b>: verificare prima della dose di mantenimento." : "."));
+      var rid = cond("rene60", s);
+      h += nota(rid ? "stop" : "", "<b>Rene:</b> la fonte non dà un aggiustamento del magnesio per la funzione renale — " + DV + (rid ? ". <b>Insufficienza renale segnata</b>: verificare prima della dose di mantenimento." : "."));
     }
     if (GRAV[q]) h += nota("", "Rischio di <b>ipotensione</b> con magnesio e nifedipina insieme" + pgs(E + "p. 3985") + ".");
     if (q === "gravsev") h += nota("info", "Labetalolo e idralazina ev danno velocità di controllo diverse; l'idralazina può associarsi a più eventi perinatali avversi; la nifedipina sembra abbassare di più la PA con meno complicanze neonatali del labetalolo" + pgs(E + "p. 3985") + ".");
-    if (q === "peedema") h += nota("info", "Se c'è anche una crisi ipertensiva, per la crisi la raccomandazione è labetalolo o nicardipina ev con magnesio " + corPill("I", "C") + pgs(E + "Rec. Table 33, p. 3985") + ": guardali nel repertorio, con le loro controindicazioni.");
-    if (sc.ko.length) {
-      h += '<div class="grp">Nominati ma controindicati da quanto hai segnato — non proposti</div>';
-      for (i = 0; i < sc.ko.length; i++) h += schedaFarmaco(sc.ko[i].f, sc.ko[i].st, s.peso, '<span class="muted">' + sc.ko[i].v.via + "</span>");
+    if (q === "peedema") h += nota("info", "Se c'è anche una crisi ipertensiva, per la crisi la raccomandazione è labetalolo o nicardipina ev con magnesio " + corPill("I", "C") + pgs(E + "Rec. Table 33, p. 3985") + "; la nicardipina ev in Italia non è in commercio. Il labetalolo è nel repertorio, con le sue controindicazioni.");
+    var ko = sc.ko.concat(sc.dopo.ko);
+    if (ko.length) {
+      h += '<div class="grp">Nominati ma controindicati ' + (q === "feo" && !s.alfa ? "senza un blocco alfa adeguato, o da quanto hai segnato" : "da quanto hai segnato") + ' — non proposti</div>';
+      for (i = 0; i < ko.length; i++) h += schedaFarmaco(ko[i].f, ko[i].st, s, '<span class="muted">' + ko[i].v.via + "</span>");
+    }
+    if (sc.nc.length) {
+      h += '<div class="grp">Nominati, ma non in commercio in Italia</div>';
+      for (i = 0; i < sc.nc.length; i++) h += sc.nc[i].f ? schedaFarmaco(sc.nc[i].f, sc.nc[i].st, s, '<span class="muted">' + sc.nc[i].v.via + "</span>") : schedaSenzaS13(sc.nc[i].v, true);
     }
     return h;
   }
@@ -803,14 +1032,15 @@ html.js.motore-ko #nomotore{display:block}
   }
 
   function disegnaRep(s) {
-    var h = "<h3>Repertorio — farmaci ev delle emergenze (Tab. S13)</h3>";
+    var h = "<h3>Repertorio — farmaci ev delle emergenze (Tab. S13 e schede tecniche)</h3>";
     if (s.quadro === "") return h + '<div class="esito">' + chip("kx", "—") + '<span class="muted">scegli il quadro</span></div>';
     if (s.quadro === "urgenza") return h + '<p class="muted" style="font-size:13.5px">Nell\'urgenza non si usano i farmaci ev della Tab. S13: la via è orale' + pgs(E + "p. 3984") + ".</p>";
-    h += '<p class="muted" style="font-size:13px">La tabella elenca i farmaci più usati nelle emergenze, adattata dalle linee guida ESC/ESH 2018, e <b>non dice quale usare in quale quadro</b>: qui non c\'è un farmaco «di scelta». Ordine: senza controindicazioni segnate, poi con cautela, poi controindicati.</p>';
-    var r = repertorio(s), g = -1, tit = ["Nessuna controindicazione fra quelle segnate", "Con cautela", "Controindicati da quanto hai segnato — non proposti"];
+    h += '<p class="muted" style="font-size:13px">La tabella elenca i farmaci più usati nelle emergenze, adattata dalle linee guida ESC/ESH 2018, e <b>non dice quale usare in quale quadro</b>: qui non c\'è un farmaco «di scelta». In ogni carta la dose della scheda tecnica sta per prima, quella della tabella accanto. Ordine: senza controindicazioni segnate, con cautela, controindicati; in fondo quelli che in Italia non ci sono.</p>';
+    var r = repertorio(s), g = -1, k, tit = ["Nessuna controindicazione fra quelle segnate", "Con cautela", "Controindicati da quanto hai segnato — non proposti", "Non in commercio in Italia"];
     for (var i = 0; i < r.length; i++) {
-      if (r[i].st.t !== g) { g = r[i].st.t; h += '<div class="grp">' + tit[g] + "</div>"; }
-      h += schedaFarmaco(r[i].f, r[i].st, s.peso, "");
+      k = r[i].f.nc ? 3 : r[i].st.t;
+      if (k !== g) { g = k; h += '<div class="grp">' + tit[g] + "</div>"; }
+      h += schedaFarmaco(r[i].f, r[i].st, s, "");
     }
     return h;
   }
@@ -843,7 +1073,11 @@ html.js.motore-ko #nomotore{display:block}
     }
     if (q === "feo") {
       n++;
-      h += nota("inc", "<b>Labetalolo nel feocromocitoma.</b> «1–2 mg/kg twice weekly» in bolo" + pgs(E + "p. 3983") + " contro 0,25–0,5 mg/kg in bolo" + pgs(PS13) + ": frequenza senza senso per una crisi e dose diversa. Lo strumento mostra la dose della S13; quella del testo è " + DV + ".");
+      h += nota("inc", "<b>Labetalolo nel feocromocitoma.</b> «1–2 mg/kg twice weekly» in bolo" + pgs(E + "p. 3983") + " contro 0,25–0,5 mg/kg in bolo" + pgs(PS13) + ": frequenza senza senso per una crisi e dose diversa. Lo strumento mostra la dose della scheda tecnica e quella della S13; quella del testo è " + DV + ".");
+    }
+    if (q === "aas") {
+      n++;
+      h += nota("inc", "<b>Quale vasodilatatore.</b> Diidropiridinici o nitrati nella raccomandazione, nitroprussiato o ACE-inibitore nella Fig. 31" + pgs("ESC 2024 aorta, p. 3623") + ": lo strumento segue la raccomandazione.");
     }
     if (q !== "" && q !== "urgenza") {
       n++;
@@ -859,6 +1093,7 @@ html.js.motore-ko #nomotore{display:block}
     el("rowOre").className = "row" + ((q === "ictus" || q === "ich") ? "" : " hide");
     el("rowRip").className = "row" + (q === "ictus" ? "" : " hide");
     el("rowGrav").className = (q === "pe" || q === "peedema") ? "" : "hide";
+    el("rowAlfa").className = q === "feo" ? "" : "hide";
 
     el("outBers").innerHTML = "<h3>Bersaglio e finestra</h3>" + disegnaBersaglio(s, b);
     el("outNominati").innerHTML = disegnaNominati(s, b);
@@ -869,25 +1104,18 @@ html.js.motore-ko #nomotore{display:block}
     lim.push("Il <b>quadro lo scegli tu</b>: lo strumento non decide se c'è danno d'organo acuto.");
     lim.push("«≥220/110», «≥180/110» e «≥140/90» sono letti come sistolica <b>o</b> diastolica oltre la soglia; «&lt;185/110» e «&lt;180/105» come entrambe sotto. La fonte non precisa «e» o «o».");
     lim.push("Le finestre dell'ictus contano le ore dall'esordio; le 24 h della riperfusione contano dal trattamento, che lo strumento non chiede.");
-    lim.push("Le <b>dosi in mg/kg sono sul peso reale</b>, come le scrive la Tab. S13; nessun aggiustamento per peso aggiustato.");
-    lim.push("<b>Rene</b>: la Tab. S13 lo nomina solo per il nitroprussiato (controindicazione relativa). Per gli altri farmaci e per il magnesio nessun aggiustamento è riportato — " + DV + ", e lo strumento non ne inventa.");
-    lim.push("Le controindicazioni della fentolamina (ipersensibilità, infarto miocardico) non sono fra gli ingressi.");
+    lim.push("Le <b>dosi per chilo sono sul peso reale</b>, come le scrivono la Tab. S13 e le schede tecniche; nessun aggiustamento per peso aggiustato.");
+    lim.push("<b>Due dosi per farmaco</b>: prima quella della scheda tecnica, accanto quella della Tab. S13. Dove non coincidono c'è scritto.");
+    lim.push("<b>Rene</b>: viene dalle schede tecniche, perché la Tab. S13 lo nomina solo per il nitroprussiato. Letture nostre, dove la scheda non dà il numero: «grave» è ClCr &lt;30, «insufficienza renale» è ClCr &lt;60. Per il magnesio nessuna delle due fonti dà un aggiustamento — " + DV + ".");
+    lim.push("<b>In commercio in Italia</b>: banca dati AIFA, letta il 23/12/2026. Le carenze cambiano: vanno ricontrollate.");
+    lim.push("Le controindicazioni scritte nella carta ma non fra gli ingressi (shock, ipovolemia, alterazioni dei lipidi, coronaropatia per la fentolamina, e altre) le valuti tu.");
+    lim.push("<b>Dissezione aortica</b>: qui solo bersaglio e farmaci della pressione; la frequenza non è fra gli ingressi. Il sospetto, l'imaging e la chirurgia sono nel Tool Sospetta AAS.");
     el("limiti").innerHTML = "<li>" + lim.join("</li><li>") + "</li>";
 
     function bar(id, k, t) { var e = el(id); e.className = "cat " + k; e.innerHTML = t; }
     bar("barBers", b.k || "kx", b.chip || "—");
-    var bf = "—", kf = "kx";
-    if (q === "urgenza") { bf = "per os"; kf = "k1"; }
-    else if (q !== "") {
-      var sc = scelta(s);
-      if (sc) {
-        var nn = [];
-        for (var i = 0; i < sc.liberi.length; i++) nn.push(sc.liberi[i].f ? sc.liberi[i].f.nome.toLowerCase() : sc.liberi[i].v.nome.toLowerCase());
-        if (nn.length) { bf = nn.join(" / ") + (sc.n.mg ? " + Mg" : ""); kf = "k1"; }
-        else { bf = "nominati controindicati"; kf = "k4"; }
-      } else { bf = "repertorio S13"; kf = "kx"; }
-    }
-    bar("barFarm", kf, bf);
+    var bf = barraFarmaco(s);
+    bar("barFarm", bf.k, bf.t);
   }
 
   document.addEventListener("input", disegna);
@@ -902,7 +1130,7 @@ html.js.motore-ko #nomotore{display:block}
     window.scrollTo(0, 0);
   });
 
-  window.ACUTO_MOTORE = { bersaglio:bersaglio, statoFarmaco:statoFarmaco, dosiPeso:dosiPeso, scelta:scelta, repertorio:repertorio };
+  window.ACUTO_MOTORE = { bersaglio:bersaglio, statoFarmaco:statoFarmaco, dosiPeso:dosiPeso, scelta:scelta, repertorio:repertorio, barraFarmaco:barraFarmaco, farmaci:F };
   disegna();
 })();
 </script>
