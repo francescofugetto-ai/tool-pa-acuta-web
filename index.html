@@ -549,6 +549,7 @@ html.js.motore-ko #nomotore{display:block}
     { id:"nicardipina", nome:"Nicardipina", n:"nicardipina ev, Francia", nc:true, on:"5–15 min", dur:"30–40 min",
       ds:"da 3–5 mg/h per 15 min, +0,5–1 mg/h ogni 15 min, massimo 15 mg/h; mantenimento 2–4 mg/h", dsp:"4.2",
       dg:"in gravidanza: da <b>1–5 mg/h</b>, ±0,5 mg/h dopo 30 min; nella pre-eclampsia di solito non oltre <b>4 mg/h</b>, massimo 15",
+      gl:"<b>Nella pre-eclampsia grave</b> la scheda la riserva a quando gli altri antipertensivi ev non sono raccomandati o sono controindicati (4.1). <b>Non va usata nella gravidanza multipla né con disturbi cardiovascolari</b>, salvo che manchi un'alternativa accettabile (4.6)", glE:"La ESC 2024 la mette alla pari del labetalolo",
       dose:"5–15 mg/h in infusione ev: si parte da 5 mg/h, si aumenta ogni 15–30 min di 2,5 mg (così nella tabella) fino al bersaglio, poi si scende a 3 mg/h",
       ci:["epatica"], ciT:"insufficienza epatica", aoS:1,
       sci:[ ["coart","coartazione aortica","4.3"], ["ostr","stenosi aortica severa","4.3"] ],
@@ -950,6 +951,7 @@ html.js.motore-ko #nomotore{display:block}
     if (f.dg && GRAV[s.quadro]) h += f.dg + sch(f, f.dsp) + '<br><span class="muted">Schema generale, non della gravidanza: ' + f.ds + "</span>";
     else h += f.ds + sch(f, f.dsp);
     h += contoPeso(f, st, s, "s") + "</dd>";
+    if (f.gl && GRAV[s.quadro]) h += "<dt>Limiti in gravidanza</dt><dd>" + f.gl + sch(f, "4.1, 4.6") + ". " + f.glE + " " + corPill("I", "C") + pgs(E + "Rec. Table 33, p. 3985") + ".</dd>";
     h += "<dt>Dose, Tab. S13</dt><dd>" + f.dose + pgs(PS13) + contoPeso(f, st, s, "t") + (f.diff ? '<br><span class="muted">Differenza: ' + f.diff + ".</span>" : "") + "</dd>";
     h += "<dt>Inizio · durata</dt><dd>" + f.on + " · " + f.dur + pgs(PS13) + "</dd>";
     h += "<dt>Controindicazioni</dt><dd>" + f.ciS + sch(f, f.ciSp) + (f.ciT ? ". <b>Tab. S13:</b> " + f.ciT + pgs(PS13) : "") + ".</dd>";
